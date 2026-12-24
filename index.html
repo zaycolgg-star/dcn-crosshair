@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCN CROSSHAIR — Descarga</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141417;
+    --surface-2: #1d1d22;
+    --accent: #e50914;
+    --accent-bright: #ff2d3b;
+    --text: #f2f2f4;
+    --text-dim: #9b9ba3;
+    --border: rgba(255,255,255,0.08);
+    --radius: 12px;
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% -10%, rgba(229,9,20,0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 35% at 85% 80%, rgba(140,10,18,0.12) 0%, transparent 60%),
+      var(--bg);
+    background-size: 200% 200%;
+    animation: bgShift 12s ease-in-out infinite alternate;
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+  }
+  @keyframes bgShift {
+    from { background-position: 0% 0%, 0% 0%; }
+    to { background-position: 100% 100%, 100% 100%; }
+  }
+
+  /* Partículas flotantes */
+  .particles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255, 45, 59, 0.5);
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+    10% { opacity: var(--po, 0.5); }
+    90% { opacity: var(--po, 0.5); }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+  .wrap { width: 100%; max-width: 560px; position: relative; z-index: 1; }
+
+  /* Entrada escalonada */
+  .reveal { opacity: 0; transform: translateY(24px); animation: revealUp 0.7s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+  @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; } .d3 { animation-delay: 0.25s; }
+  .d4 { animation-delay: 0.35s; } .d5 { animation-delay: 0.45s; } .d6 { animation-delay: 0.55s; }
+
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 48px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; height: 34px; object-fit: contain; }
+  .brand span { font-size: 14px; font-weight: 800; letter-spacing: 2px; }
+  .brand em { font-style: normal; color: var(--accent-bright); }
+  .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--text-dim); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 99px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(229,9,20,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .logo {
+    width: 130px; margin-bottom: 24px;
+    filter: drop-shadow(0 0 30px rgba(229,9,20,0.35));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
+  .sub { color: var(--text-dim); font-size: 14px; margin-bottom: 32px; }
+  .version {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-bright); border: 1px solid rgba(229,9,20,0.4);
+    background: rgba(229,9,20,0.08);
+    padding: 5px 14px; border-radius: 99px; margin-bottom: 28px;
+    animation: badgePulse 2.5s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229,9,20,0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(229,9,20,0); }
+  }
+
+  .btn-download {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 18px 24px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+    color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 1.5px;
+    text-decoration: none; border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(229,9,20,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; z-index: 1;
+  }
+  .btn-download { position: relative; overflow: hidden; }
+  .btn-download::after {
+    content: ''; position: absolute; top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+  }
+  .btn-download:hover::after { left: 130%; }
+  .btn-download:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(229,9,20,0.55); }
+  .btn-download:active { transform: translateY(0); }
+  .btn-download svg { flex-shrink: 0; }
+  .file-info { margin-top: 14px; font-size: 12px; color: var(--text-dim); }
+
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 36px; text-align: left;
+  }
+  .feat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px; font-size: 12px; color: var(--text-dim); line-height: 1.5;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .feat:hover {
+    transform: translateY(-4px);
+    border-color: rgba(229,9,20,0.4);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4), 0 0 18px rgba(229,9,20,0.1);
+  }
+  .feat b { display: block; color: var(--text); font-size: 12px; margin-bottom: 3px; letter-spacing: 0.5px; }
+  .feat .dot { color: var(--accent-bright); font-weight: 800; }
+
+  .req {
+    margin-top: 28px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-dim); line-height: 1.8;
+  }
+  .req b { color: var(--text); }
+
+  .discord-row { display: flex; gap: 10px; justify-content: center; margin-top: 28px; }
+  .discord-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px;
+    background: rgba(88,101,242,0.1);
+    border: 1px solid rgba(88,101,242,0.25);
+    color: #b8bfff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .discord-btn:hover { background: rgba(88,101,242,0.22); color: #fff; }
+
+  footer {
+    margin-top: 32px; text-align: center;
+    font-size: 11px; color: var(--text-dim); letter-spacing: 1px;
+  }
+  footer span { color: var(--accent-bright); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="wrap">
+    <div class="topbar reveal d1">
+      <div class="brand">
+        <img src="logo-dcn.png" alt="DCN">
+        <span>DCN <em>CROSSHAIR</em></span>
+      </div>
+      <div class="badge">GG.DCN</div>
+    </div>
+
+    <div class="card reveal d2">
+      <img src="logo-dcn.png" alt="DCN CROSSHAIR" class="logo">
+      <h1>DCN CROSSHAIR</h1>
+      <p class="sub">1300+ miras profesionales · Overlay transparente para Windows</p>
+      <div class="version">VERSIÓN 1.0.1</div>
+
+      <a class="btn-download" href="https://github.com/zaycolgg-star/dcn-crosshair/releases/download/v1.0.1/DCN-CROSSHAIR-Setup.exe" id="downloadBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        DESCARGAR GRATIS
+      </a>
+      <p class="file-info">DCN-CROSSHAIR-Setup.exe · ~80 MB · Windows 10/11</p>
+
+      <div class="features reveal d4">
+        <div class="feat"><b><span class="dot">+</span> 1300 MIRAS</b>Círculos, cruces, puntos y formas generadas proceduralmente</div>
+        <div class="feat"><b><span class="dot">+</span> OVERLAY REAL</b>Mira transparente siempre visible, click-through</div>
+        <div class="feat"><b><span class="dot">+</span> EDITOR</b>Crea tus propias miras con color, tamaño y forma</div>
+        <div class="feat"><b><span class="dot">+</span> DISCORD RPC</b>Presencia "Jugando DCN CROSSHAIR" en tu perfil</div>
+      </div>
+
+      <div class="req reveal d5">
+        <b>Requisitos:</b> Windows 10 u 11 (64 bits) · ~200 MB de espacio · Para Discord RPC, la app de Discord abierta.<br>
+        <b>Nota:</b> Windows puede mostrar SmartScreen al instalar — es normal en apps sin firma digital. Pulsa "Más información" → "Ejecutar de todas formas".
+      </div>
+
+      <div class="discord-row reveal d6">
+        <a class="discord-btn" href="https://discord.gg/fkmNSJNWhm" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          GG.DEVICOMMUNITY
+        </a>
+        <a class="discord-btn" href="https://discord.gg/kRh8vHFkKc" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          GG.DCN
+        </a>
+      </div>
+    </div>
+
+    <footer class="reveal d6">HECHO POR <span>DEVI 62</span> · GG.DCN · USO PRIVADO / COMUNIDAD</footer>
+  </div>
+
+  <script>
+    (function () {
+      const holder = document.getElementById('particles');
+      const COUNT = 34;
+      for (let i = 0; i < COUNT; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 1.5 + Math.random() * 3;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.setProperty('--po', (0.15 + Math.random() * 0.45).toFixed(2));
+        p.style.animationDuration = (7 + Math.random() * 9) + 's';
+        p.style.animationDelay = (-Math.random() * 14) + 's';
+        holder.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>
