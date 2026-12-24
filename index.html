@@ -3,175 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DCN CROSSHAIR — Descarga</title>
+<title>DCN CROSSHAIR — La mejor app de miras</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg: #0d0d0f;
-    --surface: #141417;
-    --surface-2: #1d1d22;
+    --bg: #0a0a0c;
+    --surface: #131316;
+    --surface-2: #1b1b20;
     --accent: #e50914;
     --accent-bright: #ff2d3b;
+    --accent-soft: rgba(229,9,20,0.14);
     --text: #f2f2f4;
     --text-dim: #9b9ba3;
     --border: rgba(255,255,255,0.08);
-    --radius: 12px;
+    --radius: 14px;
   }
+  html { scroll-behavior: smooth; }
   body {
     min-height: 100vh;
-    background:
-      radial-gradient(ellipse 60% 45% at 50% -10%, rgba(229,9,20,0.14) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 35% at 85% 80%, rgba(140,10,18,0.12) 0%, transparent 60%),
-      var(--bg);
-    background-size: 200% 200%;
-    animation: bgShift 12s ease-in-out infinite alternate;
+    background: var(--bg);
     color: var(--text);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 40px 20px;
     overflow-x: hidden;
-  }
-  @keyframes bgShift {
-    from { background-position: 0% 0%, 0% 0%; }
-    to { background-position: 100% 100%, 100% 100%; }
+    display: flex; flex-direction: column; align-items: center;
   }
 
-  /* Partículas flotantes */
-  .particles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  /* ===== FONDO ANIMADO ===== */
+  .bg-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); opacity: 0.5;
+    animation: blobFloat 14s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 520px; height: 520px; background: rgba(229,9,20,0.22); top: -160px; left: -120px; }
+  .blob-2 { width: 460px; height: 460px; background: rgba(160,15,25,0.18); bottom: -140px; right: -100px; animation-delay: -5s; }
+  .blob-3 { width: 300px; height: 300px; background: rgba(255,45,59,0.1); top: 40%; left: 60%; animation-delay: -9s; }
+  @keyframes blobFloat {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(60px, 40px) scale(1.15); }
+  }
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  }
+  .scanlines {
+    position: absolute; inset: 0; opacity: 0.5;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,0.12) 3px 4px);
+    pointer-events: none;
+  }
+  .particles { position: absolute; inset: 0; }
   .particle {
     position: absolute; border-radius: 50%;
-    background: rgba(255, 45, 59, 0.5);
+    background: rgba(255, 60, 70, 0.55);
     animation: drift linear infinite;
   }
   @keyframes drift {
     0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
-    10% { opacity: var(--po, 0.5); }
-    90% { opacity: var(--po, 0.5); }
+    12% { opacity: var(--po, 0.5); }
+    88% { opacity: var(--po, 0.5); }
     100% { transform: translateY(-10vh) scale(1); opacity: 0; }
   }
-  .wrap { width: 100%; max-width: 560px; position: relative; z-index: 1; }
 
-  /* Entrada escalonada */
-  .reveal { opacity: 0; transform: translateY(24px); animation: revealUp 0.7s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+  /* ===== LAYOUT ===== */
+  .wrap { width: 100%; max-width: 620px; position: relative; z-index: 1; padding: 48px 20px 60px; }
+  .reveal { opacity: 0; transform: translateY(26px); animation: revealUp 0.8s cubic-bezier(0.2,0.8,0.2,1) forwards; }
   @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
-  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; } .d3 { animation-delay: 0.25s; }
-  .d4 { animation-delay: 0.35s; } .d5 { animation-delay: 0.45s; } .d6 { animation-delay: 0.55s; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.18s; } .d3 { animation-delay: 0.3s; }
+  .d4 { animation-delay: 0.42s; } .d5 { animation-delay: 0.54s; } .d6 { animation-delay: 0.66s; }
 
+  /* ===== TOPBAR ===== */
   .topbar {
     display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 48px;
+    margin-bottom: 40px;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .brand img { width: 34px; height: 34px; object-fit: contain; }
+  .brand img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(229,9,20,0.5)); }
   .brand span { font-size: 14px; font-weight: 800; letter-spacing: 2px; }
   .brand em { font-style: normal; color: var(--accent-bright); }
   .badge {
     font-size: 11px; font-weight: 700; letter-spacing: 1px;
     color: var(--text-dim); border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 99px;
+    padding: 6px 14px; border-radius: 99px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px);
   }
 
-  .card {
-    background: var(--surface);
+  /* ===== HERO MIRA ANIMADA ===== */
+  .hero { text-align: center; }
+  .crosshair-stage {
+    position: relative; width: 230px; height: 230px; margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .crosshair-glow {
+    position: absolute; inset: -30px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(229,9,20,0.28) 0%, transparent 65%);
+    animation: glowPulse 2.6s ease-in-out infinite;
+    filter: blur(6px);
+  }
+  @keyframes glowPulse {
+    0%,100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.18); opacity: 1; }
+  }
+  .crosshair-svg { width: 220px; height: 220px; overflow: visible; }
+  .ch-ring-dash {
+    fill: none; stroke: rgba(229,9,20,0.55); stroke-width: 1.5;
+    stroke-dasharray: 6 10; transform-origin: center;
+    animation: spin 18s linear infinite;
+  }
+  .ch-ring-solid {
+    fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 1;
+    transform-origin: center;
+    animation: spin 30s linear infinite reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ch-arm {
+    stroke: #ff2d3b; stroke-width: 3; stroke-linecap: round;
+    transform-origin: center; transform-box: fill-box;
+    animation: armIn 0.9s cubic-bezier(0.2,1.4,0.4,1) both;
+    filter: drop-shadow(0 0 6px rgba(229,9,20,0.8));
+  }
+  .ch-arm.top    { animation-delay: 0.15s; }
+  .ch-arm.bottom { animation-delay: 0.3s; }
+  .ch-arm.left   { animation-delay: 0.45s; }
+  .ch-arm.right  { animation-delay: 0.6s; }
+  @keyframes armIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .ch-dot {
+    fill: #ff2d3b;
+    transform-origin: center; transform-box: fill-box;
+    animation: dotBeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255,45,59,0.9));
+  }
+  @keyframes dotBeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+  }
+  .ch-sweep {
+    fill: none; stroke: url(#sweepGrad); stroke-width: 2;
+    stroke-dasharray: 40 400; transform-origin: center;
+    animation: spin 4s linear infinite;
+  }
+  .ch-orbit {
+    fill: rgba(255,45,59,0.7);
+    transform-origin: center; transform-box: fill-box;
+    animation: orbit 3.2s ease-in-out infinite;
+  }
+  .ch-orbit.o2 { animation-delay: -1.6s; }
+  @keyframes orbit {
+    0%,100% { transform: translateY(-52px) scale(0.7); opacity: 0.4; }
+    50% { transform: translateY(52px) scale(1.2); opacity: 1; }
+  }
+
+  .title {
+    font-size: clamp(34px, 7vw, 52px); font-weight: 900; letter-spacing: 4px;
+    margin: 18px 0 10px; line-height: 1;
+    background: linear-gradient(90deg, #fff 20%, var(--accent-bright) 50%, #fff 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+  .sub { color: var(--text-dim); font-size: 15px; margin-bottom: 26px; letter-spacing: 0.5px; }
+
+  /* ===== STATS ===== */
+  .stats { display: flex; justify-content: center; gap: 14px; margin-bottom: 34px; flex-wrap: wrap; }
+  .stat {
+    background: rgba(255,255,255,0.04);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 48px 40px;
+    border-radius: var(--radius);
+    padding: 14px 22px; min-width: 110px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .stat:hover { transform: translateY(-4px); border-color: rgba(229,9,20,0.45); }
+  .stat-num {
+    font-size: 26px; font-weight: 800; color: var(--accent-bright);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 18px rgba(229,9,20,0.5);
+  }
+  .stat-label { font-size: 10px; color: var(--text-dim); letter-spacing: 1.5px; font-weight: 700; margin-top: 2px; }
+
+  /* ===== CARD ===== */
+  .card-wrap { perspective: 900px; }
+  .card {
+    background: linear-gradient(180deg, rgba(24,24,29,0.9), rgba(15,15,18,0.92));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 22px;
+    padding: 40px 36px;
     text-align: center;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 60px rgba(229,9,20,0.06);
     position: relative; overflow: hidden;
+    transition: transform 0.15s ease-out;
+    transform-style: preserve-3d;
   }
   .card::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(229,9,20,0.08) 0%, transparent 60%);
+    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(229,9,20,0.09) 0%, transparent 60%);
     pointer-events: none;
   }
-  .logo {
-    width: 130px; margin-bottom: 24px;
-    filter: drop-shadow(0 0 30px rgba(229,9,20,0.35));
-    animation: float 4s ease-in-out infinite;
-  }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  h1 { font-size: 30px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
-  .sub { color: var(--text-dim); font-size: 14px; margin-bottom: 32px; }
   .version {
-    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
     color: var(--accent-bright); border: 1px solid rgba(229,9,20,0.4);
-    background: rgba(229,9,20,0.08);
-    padding: 5px 14px; border-radius: 99px; margin-bottom: 28px;
-    animation: badgePulse 2.5s ease-in-out infinite;
+    background: rgba(229,9,20,0.1);
+    padding: 6px 16px; border-radius: 99px; margin-bottom: 26px;
+    animation: badgePulse 2.4s ease-in-out infinite;
   }
   @keyframes badgePulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(229,9,20,0.35); }
-    50% { box-shadow: 0 0 0 6px rgba(229,9,20,0); }
+    0%,100% { box-shadow: 0 0 0 0 rgba(229,9,20,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(229,9,20,0); }
   }
+  .card h2 { font-size: 24px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
+  .card .card-sub { color: var(--text-dim); font-size: 13px; margin-bottom: 30px; }
 
   .btn-download {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-    width: 100%; padding: 18px 24px;
+    width: 100%; padding: 19px 24px;
     background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
-    color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 1.5px;
+    color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 2px;
     text-decoration: none; border-radius: var(--radius);
-    box-shadow: 0 8px 30px rgba(229,9,20,0.4);
+    box-shadow: 0 8px 30px rgba(229,9,20,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
     transition: transform 0.2s, box-shadow 0.2s;
-    position: relative; z-index: 1;
+    position: relative; overflow: hidden;
+    animation: btnGlow 3s ease-in-out infinite;
   }
-  .btn-download { position: relative; overflow: hidden; }
+  @keyframes btnGlow {
+    0%,100% { box-shadow: 0 8px 30px rgba(229,9,20,0.45), inset 0 1px 0 rgba(255,255,255,0.2); }
+    50% { box-shadow: 0 8px 45px rgba(229,9,20,0.65), inset 0 1px 0 rgba(255,255,255,0.2); }
+  }
   .btn-download::after {
     content: ''; position: absolute; top: 0; left: -80%;
     width: 50%; height: 100%;
-    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.4), transparent);
     transform: skewX(-20deg);
     transition: left 0.6s ease;
   }
+  .btn-download:hover { transform: translateY(-3px) scale(1.01); }
   .btn-download:hover::after { left: 130%; }
-  .btn-download:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(229,9,20,0.55); }
-  .btn-download:active { transform: translateY(0); }
+  .btn-download:active { transform: translateY(0) scale(0.99); }
   .btn-download svg { flex-shrink: 0; }
-  .file-info { margin-top: 14px; font-size: 12px; color: var(--text-dim); }
+  .file-info { margin-top: 14px; font-size: 12px; color: var(--text-dim); letter-spacing: 0.5px; }
 
-  .features {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    margin-top: 36px; text-align: left;
-  }
+  /* ===== FEATURES ===== */
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; text-align: left; }
   .feat {
-    background: var(--surface-2);
+    background: rgba(255,255,255,0.03);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px 16px; font-size: 12px; color: var(--text-dim); line-height: 1.5;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    padding: 16px 18px; font-size: 12px; color: var(--text-dim); line-height: 1.55;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s;
   }
   .feat:hover {
-    transform: translateY(-4px);
-    border-color: rgba(229,9,20,0.4);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4), 0 0 18px rgba(229,9,20,0.1);
+    transform: translateY(-5px);
+    border-color: rgba(229,9,20,0.5);
+    background: rgba(229,9,20,0.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 22px rgba(229,9,20,0.12);
   }
-  .feat b { display: block; color: var(--text); font-size: 12px; margin-bottom: 3px; letter-spacing: 0.5px; }
+  .feat b { display: block; color: var(--text); font-size: 12px; margin-bottom: 4px; letter-spacing: 0.5px; }
   .feat .dot { color: var(--accent-bright); font-weight: 800; }
+  .feat .feat-icon { float: right; opacity: 0.85; }
 
   .req {
     margin-top: 28px; padding-top: 24px;
     border-top: 1px solid var(--border);
     font-size: 12px; color: var(--text-dim); line-height: 1.8;
+    text-align: left;
   }
   .req b { color: var(--text); }
 
-  .discord-row { display: flex; gap: 10px; justify-content: center; margin-top: 28px; }
+  /* ===== DISCORD ===== */
+  .discord-row { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
   .discord-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px; border-radius: 10px;
-    background: rgba(88,101,242,0.1);
-    border: 1px solid rgba(88,101,242,0.25);
-    color: #b8bfff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
-    text-decoration: none; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 20px; border-radius: 12px;
+    background: rgba(88,101,242,0.08);
+    border: 1px solid rgba(88,101,242,0.3);
+    color: #b8bfff; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    text-decoration: none; transition: all 0.25s;
+    position: relative; overflow: hidden;
   }
-  .discord-btn:hover { background: rgba(88,101,242,0.22); color: #fff; }
+  .discord-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  .discord-btn:hover { background: rgba(88,101,242,0.2); color: #fff; transform: translateY(-2px); }
+  .discord-btn:hover::before { transform: translateX(100%); }
 
   footer {
-    margin-top: 32px; text-align: center;
-    font-size: 11px; color: var(--text-dim); letter-spacing: 1px;
+    margin-top: 40px; text-align: center;
+    font-size: 11px; color: var(--text-dim); letter-spacing: 2px;
   }
   footer span { color: var(--accent-bright); }
+  footer .heart { color: var(--accent); animation: heartbeat 1.6s ease-in-out infinite; display: inline-block; }
+  @keyframes heartbeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.35); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } 60% { transform: scale(1); } }
 
+  @media (max-width: 520px) {
+    .features { grid-template-columns: 1fr; }
+    .crosshair-stage { width: 190px; height: 190px; }
+    .crosshair-svg { width: 180px; height: 180px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
@@ -179,8 +319,19 @@
 </style>
 </head>
 <body>
-  <div class="particles" id="particles"></div>
+
+  <!-- FONDO -->
+  <div class="bg-fx">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
   <div class="wrap">
+    <!-- TOPBAR -->
     <div class="topbar reveal d1">
       <div class="brand">
         <img src="logo-dcn.png" alt="DCN">
@@ -189,60 +340,128 @@
       <div class="badge">GG.DCN</div>
     </div>
 
-    <div class="card reveal d2">
-      <img src="logo-dcn.png" alt="DCN CROSSHAIR" class="logo">
-      <h1>DCN CROSSHAIR</h1>
-      <p class="sub">1300+ miras profesionales · Overlay transparente para Windows</p>
-      <div class="version">VERSIÓN 1.0.1</div>
-
-      <a class="btn-download" href="https://github.com/zaycolgg-star/dcn-crosshair/releases/download/v1.0.1/DCN-CROSSHAIR-Setup.exe" id="downloadBtn">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        DESCARGAR GRATIS
-      </a>
-      <p class="file-info">DCN-CROSSHAIR-Setup.exe · ~80 MB · Windows 10/11</p>
-
-      <div class="features reveal d4">
-        <div class="feat"><b><span class="dot">+</span> 1300 MIRAS</b>Círculos, cruces, puntos y formas generadas proceduralmente</div>
-        <div class="feat"><b><span class="dot">+</span> OVERLAY REAL</b>Mira transparente siempre visible, click-through</div>
-        <div class="feat"><b><span class="dot">+</span> EDITOR</b>Crea tus propias miras con color, tamaño y forma</div>
-        <div class="feat"><b><span class="dot">+</span> DISCORD RPC</b>Presencia "Jugando DCN CROSSHAIR" en tu perfil</div>
+    <!-- HERO -->
+    <div class="hero reveal d2">
+      <div class="crosshair-stage">
+        <div class="crosshair-glow"></div>
+        <svg class="crosshair-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e50914" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#ff2d3b" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#e50914" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- anillos -->
+          <circle class="ch-ring-dash" cx="100" cy="100" r="88"/>
+          <circle class="ch-ring-solid" cx="100" cy="100" r="72"/>
+          <circle class="ch-sweep" cx="100" cy="100" r="80"/>
+          <!-- brazos de la cruz -->
+          <line class="ch-arm top"    x1="100" y1="34"  x2="100" y2="66"/>
+          <line class="ch-arm bottom" x1="100" y1="134" x2="100" y2="166"/>
+          <line class="ch-arm left"   x1="34"  y1="100" x2="66"  y2="100"/>
+          <line class="ch-arm right"  x1="134" y1="100" x2="166" y2="100"/>
+          <!-- punto central + órbitas -->
+          <circle class="ch-dot" cx="100" cy="100" r="5"/>
+          <circle class="ch-orbit" cx="100" cy="100" r="0"/>
+          <circle class="ch-orbit o2" cx="100" cy="100" r="0"/>
+        </svg>
       </div>
+      <h1 class="title">DCN CROSSHAIR</h1>
+      <p class="sub">La app de miras más completa para Windows · GG.DCN</p>
 
-      <div class="req reveal d5">
-        <b>Requisitos:</b> Windows 10 u 11 (64 bits) · ~200 MB de espacio · Para Discord RPC, la app de Discord abierta.<br>
-        <b>Nota:</b> Windows puede mostrar SmartScreen al instalar — es normal en apps sin firma digital. Pulsa "Más información" → "Ejecutar de todas formas".
-      </div>
-
-      <div class="discord-row reveal d6">
-        <a class="discord-btn" href="https://discord.gg/fkmNSJNWhm" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          GG.DEVICOMMUNITY
-        </a>
-        <a class="discord-btn" href="https://discord.gg/kRh8vHFkKc" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          GG.DCN
-        </a>
+      <!-- STATS -->
+      <div class="stats reveal d3">
+        <div class="stat"><div class="stat-num" data-target="1300">0</div><div class="stat-label">MIRAS</div></div>
+        <div class="stat"><div class="stat-num" data-target="8">0</div><div class="stat-label">FORMAS</div></div>
+        <div class="stat"><div class="stat-num" data-target="100">0</div><div class="stat-label">% GRATIS</div></div>
       </div>
     </div>
 
-    <footer class="reveal d6">HECHO POR <span>DEVI 62</span> · GG.DCN · USO PRIVADO / COMUNIDAD</footer>
+    <!-- CARD DESCARGA -->
+    <div class="card-wrap reveal d4">
+      <div class="card" id="tiltCard">
+        <div class="version">VERSIÓN 1.0.1</div>
+        <h2>DESCARGA AHORA</h2>
+        <p class="card-sub">Instalador oficial para Windows 10 / 11</p>
+        <a class="btn-download" href="https://github.com/zaycolgg-star/dcn-crosshair/releases/download/v1.0.1/DCN-CROSSHAIR-Setup.exe" id="downloadBtn">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          DESCARGAR GRATIS
+        </a>
+        <p class="file-info">DCN-CROSSHAIR-Setup.exe · ~80 MB · Windows 10/11 (64 bits)</p>
+
+        <div class="features">
+          <div class="feat"><span class="feat-icon">◎</span><b><span class="dot">+</span> 1300 MIRAS</b>Círculos, cruces, puntos y formas únicas generadas proceduralmente</div>
+          <div class="feat"><span class="feat-icon">◈</span><b><span class="dot">+</span> OVERLAY REAL</b>Mira transparente siempre visible, click-through, siempre encima</div>
+          <div class="feat"><span class="feat-icon">✦</span><b><span class="dot">+</span> EDITOR PRO</b>Crea tus miras: color, tamaño, grosor, gap, contorno y más</div>
+          <div class="feat"><span class="feat-icon">◉</span><b><span class="dot">+</span> DISCORD RPC</b>"Jugando DCN CROSSHAIR" en tu perfil de Discord</div>
+        </div>
+
+        <div class="req">
+          <b>Requisitos:</b> Windows 10 u 11 (64 bits) · ~200 MB de espacio · Discord abierto para el Rich Presence.<br>
+          <b>Nota SmartScreen:</b> al instalar, Windows puede avisar — es normal en apps sin firma. Pulsa "Más información" → "Ejecutar de todas formas".
+        </div>
+
+        <div class="discord-row">
+          <a class="discord-btn" href="https://discord.gg/fkmNSJNWhm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            GG.DEVICOMMUNITY
+          </a>
+          <a class="discord-btn" href="https://discord.gg/kRh8vHFkKc" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            GG.DCN
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="reveal d6">HECHO POR <span>DEVI 62</span> <span class="heart">♥</span> GG.DCN · USO PRIVADO / COMUNIDAD</footer>
   </div>
 
   <script>
     (function () {
+      // Partículas
       const holder = document.getElementById('particles');
-      const COUNT = 34;
-      for (let i = 0; i < COUNT; i++) {
+      for (let i = 0; i < 40; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
-        const size = 1.5 + Math.random() * 3;
-        p.style.width = size + 'px';
-        p.style.height = size + 'px';
+        const s = 1.5 + Math.random() * 3;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
         p.style.left = Math.random() * 100 + '%';
-        p.style.setProperty('--po', (0.15 + Math.random() * 0.45).toFixed(2));
-        p.style.animationDuration = (7 + Math.random() * 9) + 's';
-        p.style.animationDelay = (-Math.random() * 14) + 's';
+        p.style.setProperty('--po', (0.12 + Math.random() * 0.5).toFixed(2));
+        p.style.animationDuration = (8 + Math.random() * 10) + 's';
+        p.style.animationDelay = (-Math.random() * 16) + 's';
         holder.appendChild(p);
+      }
+
+      // Contadores animados
+      const stats = document.querySelectorAll('.stat-num');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          const target = +en.target.dataset.target;
+          const dur = 1400, t0 = performance.now();
+          (function tick(t) {
+            const k = Math.min(1, (t - t0) / dur);
+            const eased = 1 - Math.pow(1 - k, 3);
+            en.target.textContent = Math.round(target * eased);
+            if (k < 1) requestAnimationFrame(tick);
+          })(t0);
+        });
+      }, { threshold: 0.4 });
+      stats.forEach((s) => io.observe(s));
+
+      // Tilt 3D en la card con el ratón
+      const card = document.getElementById('tiltCard');
+      if (card && matchMedia('(pointer:fine)').matches) {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = 'rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
       }
     })();
   </script>
