@@ -566,6 +566,28 @@
         card.addEventListener('mouseleave', () => { card.style.transform = ''; });
       }
     })();
+
+    // ===== AUTO-UPDATE DEL LINK DE DESCARGA =====
+    // Busca la última release en GitHub y apunta el botón a ella automáticamente
+    (function autoUpdateDownload() {
+      const API = 'https://api.github.com/repos/zaycolgg-star/dcn-crosshair/releases/latest';
+      fetch(API)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((rel) => {
+          const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
+          if (!exe) return;
+          const btn = document.getElementById('downloadBtn');
+          if (btn) btn.href = exe.browser_download_url;
+          const ver = document.querySelector('.version');
+          if (ver) ver.textContent = 'VERSIÓN ' + (rel.tag_name || '').replace(/^v/i, '').toUpperCase();
+          const info = document.querySelector('.file-info');
+          if (info) {
+            const mb = (exe.size / 1048576).toFixed(0);
+            info.textContent = exe.name + ' · ~' + mb + ' MB · Windows 10/11 (64 bits)';
+          }
+        })
+        .catch(() => { /* si falla, queda el link estático */ });
+    })();
   </script>
 </body>
 </html>
